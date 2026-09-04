@@ -187,6 +187,7 @@ async def transcribe_video(file: UploadFile = File(...)):
         # 5. إرجاع النتيجة كـ JSON نظيف يفهمه Spring Boot
         return {
             "language": detected_language,
+            "duration": float(info.duration or 0),  # المدة الكلية للفيديو بالثواني — يخزّنها الباك إند في durationSeconds
             "transcription": results,
             "translation": translation,  # عربي؛ null إذا كان المصدر عربياً أو فشلت الترجمة
         }
